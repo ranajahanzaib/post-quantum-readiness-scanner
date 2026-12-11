@@ -1,0 +1,27 @@
+{
+  "name": "@quantum-readiness/api",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "types": "wrangler types",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply quantum-readiness --local",
+    "setup:local": "node scripts/setup-local.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hono/zod-validator": "0.9.1",
+    "drizzle-orm": "0.45.4",
+    "hono": "5.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "drizzle-kit": "0.31.11",
+    "typescript": "7.0.2",
+    "wrangler": "4.172.1"
+  },
+  "types": "worker-configuration.d.ts"
+}

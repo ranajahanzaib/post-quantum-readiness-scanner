@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "quantum-readiness-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "upload_source_maps": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quantum-readiness",
+      "database_id": "local-dev-database",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "r2_buckets": [
+    { "binding": "EVIDENCE", "bucket_name": "quantum-readiness-evidence" },
+  ],
+  "triggers": { "crons": ["0 3 * * *"] },
+  "vars": {
+    "WORKSPACE_ID": "local-workspace",
+    "CORS_ORIGIN": "http://127.0.0.1:3000",
+  },
+}
