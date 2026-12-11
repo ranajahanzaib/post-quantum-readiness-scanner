@@ -14,6 +14,7 @@ import (
 	"os"
 	"os/exec"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 )
@@ -49,7 +50,7 @@ func opensslAvailable(t *testing.T, group string) {
 		}
 		supported := false
 		for _, g := range groups {
-			if g == group {
+			if strings.EqualFold(g, group) {
 				supported = true
 			}
 		}

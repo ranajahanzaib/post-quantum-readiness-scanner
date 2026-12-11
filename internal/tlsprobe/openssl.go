@@ -90,7 +90,7 @@ func ProbeOpenSSL(ctx context.Context, endpoint, group, caFile string) models.TL
 	}
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
-	args := []string{"s_client", "-connect", endpoint, "-verify_return_error", "-brief", "-showcerts", "-prexit", "-trace", "-no_ticket", "-tls1_3"}
+	args := []string{"s_client", "-connect", endpoint, "-verify_return_error", "-showcerts", "-trace", "-no_ticket", "-tls1_3"}
 	if net.ParseIP(host) != nil {
 		args = append(args, "-verify_ip", host)
 	} else {
@@ -128,13 +128,19 @@ func ProbeOpenSSL(ctx context.Context, endpoint, group, caFile string) models.TL
 		out.Error = "OpenSSL TLS handshake failed: " + strings.TrimSpace(err.Error())
 		return out
 	}
-	if !strings.Contains(text, "Verification: OK") {
+	if !strings.Contains(text, "Verification: OK") && !strings.Contains(text, "Verify return code: 0 (ok)") {
 		out.Error = "OpenSSL did not confirm trusted certificate and hostname verification"
 		return out
 	}
 	out.Verified = true
 	out.TLSVersion = parseLine(text, "Protocol version:")
+	if out.TLSVersion == "" {
+		out.TLSVersion = parseLine(text, "Protocol  :")
+	}
 	out.CipherSuite = parseLine(text, "Ciphersuite:")
+	if out.CipherSuite == "" {
+		out.CipherSuite = parseLine(text, "Cipher    :")
+	}
 	out.ALPN = parseLine(text, "ALPN protocol:")
 	out.KeyExchangeGroup = serverHelloGroup(text)
 	for _, cert := range parseCertificates(text) {
@@ -198,6 +204,7 @@ func serverHelloGroup(text string) string {
 }
 func parseCertificates(output string) []models.Certificate {
 	var result []models.Certificate
+	seen := make(map[string]struct{})
 	rest := []byte(output)
 	for {
 		block, next := pem.Decode(rest)
@@ -213,7 +220,12 @@ func parseCertificates(output string) []models.Certificate {
 			continue
 		}
 		sum := sha256.Sum256(cert.Raw)
-		result = append(result, models.Certificate{Subject: cert.Subject.String(), Issuer: cert.Issuer.String(), PublicKeyAlgorithm: cert.PublicKeyAlgorithm.String(), SignatureAlgorithm: cert.SignatureAlgorithm.String(), NotAfter: cert.NotAfter.UTC(), DNSNames: cert.DNSNames, SHA256: hex.EncodeToString(sum[:])})
+		fingerprint := hex.EncodeToString(sum[:])
+		if _, ok := seen[fingerprint]; ok {
+			continue
+		}
+		seen[fingerprint] = struct{}{}
+		result = append(result, models.Certificate{Subject: cert.Subject.String(), Issuer: cert.Issuer.String(), PublicKeyAlgorithm: cert.PublicKeyAlgorithm.String(), SignatureAlgorithm: cert.SignatureAlgorithm.String(), NotAfter: cert.NotAfter.UTC(), DNSNames: cert.DNSNames, SHA256: fingerprint})
 	}
 	return result
 }
