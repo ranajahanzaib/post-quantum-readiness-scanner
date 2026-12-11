@@ -90,7 +90,7 @@ func ProbeOpenSSL(ctx context.Context, endpoint, group, caFile string) models.TL
 	}
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
-	args := []string{"s_client", "-connect", endpoint, "-verify_return_error", "-brief", "-showcerts", "-trace", "-no_ticket", "-tls1_3"}
+	args := []string{"s_client", "-connect", endpoint, "-verify_return_error", "-brief", "-showcerts", "-prexit", "-trace", "-no_ticket", "-tls1_3"}
 	if net.ParseIP(host) != nil {
 		args = append(args, "-verify_ip", host)
 	} else {
