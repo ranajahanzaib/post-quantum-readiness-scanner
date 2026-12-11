@@ -1,76 +1,30 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# Dependencies
-node_modules
-test/node_modules
-.pnp
-.pnp.js
-
-# Testing
-coverage
-.nyc_output
-test/**/out*
-test/**/next-env.d.ts
-.DS_Store
-e2e-tests
-test/tmp/**
-
-
-# Production
-build
-dist
-.next
-target
-.out
-
-# Editors
-**/.idea
-**/.#*
-
-# Examples
-examples/**/out
-examples/**/.env*.local
-
-pr-stats.md
-test-timings.json
-
-# Vercel
-.vercel
-.now
-
-# Cache
+# JavaScript dependencies and builds
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
 *.tsbuildinfo
 
-# Misc
-.DS_Store
+# Go build output
+/pqscan
+/pqscan.exe
+/target/
+
+# Local configuration and credentials
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+apps/api/.dev.vars
+apps/api/.dev.vars.*
+.wrangler/
+apps/api/.wrangler/
 
-# Logs
+# Local and editor files
+.DS_Store
 *.log
-pids
 *.cpuprofile
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+.idea/
 
+/PLAN.md
 
-# Firebase
-.firebase
-
-# Flutter
-.dart_tool
-.idea
-.pub-cache
-.packages
-
-# Comment following line if you'd like to commit and push google-services.json to GitHub
-*google-services.json
-
-# Python
-venv
-
-PLAN.md
+.wrangler
