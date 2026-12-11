@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "GO-CRYPTO-RSA-GENERATEKEY",
+      "api": "rsa.GenerateKey",
+      "classification": "quantum-vulnerable",
+      "confidence": "high"
+    },
+    {
+      "id": "GO-CRYPTO-ECDSA-SIGN",
+      "api": "ecdsa.Sign",
+      "classification": "quantum-vulnerable",
+      "confidence": "high"
+    },
+    {
+      "id": "GO-CRYPTO-ED25519-SIGN",
+      "api": "ed25519.Sign",
+      "classification": "quantum-vulnerable",
+      "confidence": "high"
+    },
+    {
+      "id": "GO-CRYPTO-ECDH-X25519",
+      "api": "ecdh.X25519",
+      "classification": "quantum-vulnerable",
+      "confidence": "high"
+    }
+  ]
+}
