@@ -1,46 +1,44 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Contributions are welcome. Before starting a substantial change, open an issue
+to discuss its scope. For a confirmed security vulnerability, follow
+[SECURITY.md](.github/SECURITY.md) instead of opening a public issue.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development setup
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Requirements: Go 1.27 or later, Node.js 22 or later, and pnpm 10.6.3.
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+```sh
+git clone https://github.com/ranajahanzaib/post-quantum-readiness-scanner.git
+cd post-quantum-readiness-scanner
+pnpm setup
+pnpm dev
+```
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+The setup command installs JavaScript dependencies, creates a unique local API
+token in the ignored `apps/api/.dev.vars` file, and initializes the local D1
+database. The development command starts the dashboard and local Worker API.
 
-   ```bash
-   git checkout -b feature-name
-   ```
+## Before submitting a change
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+Run the checks relevant to the files you changed:
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+```sh
+gofmt -w cmd/pqscan/*.go internal/analyzers/*.go internal/models/*.go internal/reporting/*.go internal/risk/*.go internal/standards/*.go internal/tlsprobe/*.go fixtures/go/*.go
+go test ./...
+go vet ./...
+pnpm install --frozen-lockfile
+pnpm test
+pnpm build
+```
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
+Do not include generated local credentials, private keys, production data, or
+scan output from systems you do not own or have permission to assess. TLS
+integration checks use local test certificates and may skip named groups that
+are unavailable in the installed OpenSSL provider.
 
-6. **Push Changes**: Push your changes to your fork:
+## Pull requests
 
-   ```bash
-   git push origin feature-name
-   ```
-
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Describe the user-visible or operational change, the reason for it, and the
+checks you ran. Include screenshots for dashboard changes when useful. Keep
+changes focused and update the relevant documentation when behavior changes.
